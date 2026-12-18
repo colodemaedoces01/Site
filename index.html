@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -69,7 +69,17 @@
       <div class="sec-head">
         <p class="kicker kicker-red">Cardápio de Natal</p>
         <h2 class="script">Panetones &amp; Chocotones</h2>
-        <p class="sec-sub">Artesanais, em três tamanhos. <span class="pill">Encomendas até 21/12</span></p>
+        <p class="sec-sub">Artesanais, em três tamanhos. <span class="pill pill-off">Encomendas encerradas</span></p>
+      </div>
+
+      <!-- Encomendas de panetone fechadas. Para reabrir: apague este aviso, tire o "hidden" do form#builder,
+           volte o botão do presente e mude PANETONE_ABERTO para true no pedido.js. -->
+      <div class="aviso" role="status">
+        <span class="aviso-ico" aria-hidden="true">🎄</span>
+        <div>
+          <b>Encomendas de panetone e chocotone encerradas para este Natal</b>
+          <p>A agenda ficou cheinha! Muito obrigada pelo carinho de todo mundo. Os doces e salgados <a href="#ceia">pra ceia de Natal</a> continuam sob encomenda.</p>
+        </div>
       </div>
 
       <div class="table-card">
@@ -100,7 +110,7 @@
         <figure class="ph"><img src="cob-pistache.jpg" alt="Panetone com cobertura verde de pistache e confeitos" loading="lazy"><figcaption>Pistache</figcaption></figure>
       </div>
 
-      <form class="builder" id="builder" aria-labelledby="builder-title">
+      <form class="builder" id="builder" aria-labelledby="builder-title" hidden>
         <h3 id="builder-title" class="script">Monte seu panetone</h3>
         <div class="builder-grid">
           <label>Tipo
@@ -138,11 +148,11 @@
         <div>
           <h3 class="script">Presente com gostinho de casa</h3>
           <p>Vai embalado e com etiqueta, pronto pra presentear a família, os amigos ou a equipe do trabalho. Pra pedidos em quantidade, chama no WhatsApp que a gente combina.</p>
-          <a class="btn btn-zap" href="https://wa.me/5511995528128?text=Ol%C3%A1!%20Quero%20encomendar%20panetone%20de%20Natal." target="_blank" rel="noopener">Encomendar panetone</a>
+          <a class="btn btn-red" href="#ceia">Ver doces da ceia</a>
         </div>
       </div>
 
-      <div class="sec-head sec-head-2">
+      <div class="sec-head sec-head-2" id="ceia">
         <h2 class="script">Pra ceia de Natal</h2>
         <p class="sec-sub">Doces e salgados inteiros, sob encomenda.</p>
       </div>
@@ -392,6 +402,6 @@
   </div>
 </dialog>
 
-<script src="pedido.js?v=7"></script>
+<script src="pedido.js?v=8"></script>
 </body>
 </html>

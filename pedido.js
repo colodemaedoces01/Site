@@ -46,10 +46,19 @@
   var SEM_COB = 'Sem cobertura', MESMO_SABOR = 'Mesmo sabor do recheio';
   var COB_EXTRA = 2;
 
+  // false = encomendas de panetone/chocotone fechadas (o "Monte seu panetone" fica escondido no index.html)
+  var PANETONE_ABERTO = false;
+
   var KEY = 'colodemae-pedido';
   var cart = [];
   try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { cart = []; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
+  // Tira do carrinho salvo os panetones que alguém montou antes de fecharmos
+  if (!PANETONE_ABERTO) {
+    var antes = cart.length;
+    cart = cart.filter(function (c) { return !/^(Panetone|Chocotone)/.test(c.nome || ''); });
+    if (cart.length !== antes) save();
+  }
 
   function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
   function $(id) { return document.getElementById(id); }
